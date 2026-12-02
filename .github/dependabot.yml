@@ -22,3 +22,9 @@ updates:
       - '/does-not-exist/*'
     schedule:
       interval: 'weekly'
+  - package-ecosystem: 'gomod'
+    # Test only: matches the panel plugin, which has no go.mod (the panel-only monorepo case).
+    directories:
+      - '/plugins/*-panel'
+    schedule:
+      interval: 'weekly'
