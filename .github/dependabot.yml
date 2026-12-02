@@ -16,3 +16,9 @@ updates:
       - '/plugins/*'
     schedule:
       interval: 'weekly'
+  - package-ecosystem: 'gomod'
+    # Test only: a glob that matches no directory, like the empty monorepo's missing plugins/ folder.
+    directories:
+      - '/does-not-exist/*'
+    schedule:
+      interval: 'weekly'
