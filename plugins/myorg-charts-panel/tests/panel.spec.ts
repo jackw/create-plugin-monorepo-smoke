@@ -4,7 +4,7 @@ test('should display "No data" in case panel data is empty', async ({
   gotoPanelEditPage,
   readProvisionedDashboard,
 }) => {
-  const dashboard = await readProvisionedDashboard({ fileName: 'dashboard.json' });
+  const dashboard = await readProvisionedDashboard({ fileName: 'myorg-charts-panel/dashboard.json' });
   const panelEditPage = await gotoPanelEditPage({ dashboard, id: '2' });
   await expect(panelEditPage.panel.locator).toContainText('No data');
 });
@@ -14,7 +14,7 @@ test('should display circle when data is passed to the panel', async ({
   readProvisionedDataSource,
   page,
 }) => {
-  const ds = await readProvisionedDataSource({ fileName: 'datasources.yml' });
+  const ds = await readProvisionedDataSource({ fileName: 'myorg-charts-panel-datasources.yml' });
   await panelEditPage.datasource.set(ds.name);
   await panelEditPage.setVisualization('Charts');
   await expect(page.getByTestId('simple-panel-circle')).toBeVisible();
@@ -25,7 +25,7 @@ test('should display series counter when "Show series counter" option is enabled
   readProvisionedDashboard,
   page,
 }) => {
-  const dashboard = await readProvisionedDashboard({ fileName: 'dashboard.json' });
+  const dashboard = await readProvisionedDashboard({ fileName: 'myorg-charts-panel/dashboard.json' });
   const panelEditPage = await gotoPanelEditPage({ dashboard, id: '1' });
   const options = panelEditPage.getCustomOptions('Charts');
   const showSeriesCounter = options.getSwitch('Show series counter');

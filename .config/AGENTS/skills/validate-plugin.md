@@ -10,7 +10,7 @@ Always use the bash commands below directly.
 /validate-plugin
 ```
 
-Run this from the root of your plugin directory.
+Run this from the directory of one plugin (`plugins/<plugin-id>`), not from the repository root.
 
 ## Steps
 

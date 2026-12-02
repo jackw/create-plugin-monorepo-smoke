@@ -1,7 +1,7 @@
 import { test, expect } from '@grafana/plugin-e2e';
 
 test('smoke: should render query editor', async ({ panelEditPage, readProvisionedDataSource }) => {
-  const ds = await readProvisionedDataSource({ fileName: 'datasources.yml' });
+  const ds = await readProvisionedDataSource({ fileName: 'myorg-source-datasource-datasources.yml' });
   await panelEditPage.datasource.set(ds.name);
   await expect(panelEditPage.getQueryEditorRow('A').getByRole('textbox', { name: 'Query Text' })).toBeVisible();
 });
@@ -10,7 +10,7 @@ test('should trigger new query when Constant field is changed', async ({
   panelEditPage,
   readProvisionedDataSource,
 }) => {
-  const ds = await readProvisionedDataSource({ fileName: 'datasources.yml' });
+  const ds = await readProvisionedDataSource({ fileName: 'myorg-source-datasource-datasources.yml' });
   await panelEditPage.datasource.set(ds.name);
   await panelEditPage.getQueryEditorRow('A').getByRole('textbox', { name: 'Query Text' }).fill('test query');
   const queryReq = panelEditPage.waitForQueryDataRequest();
@@ -19,7 +19,7 @@ test('should trigger new query when Constant field is changed', async ({
 });
 
 test('data query should return values 10 and 20', async ({ panelEditPage, readProvisionedDataSource }) => {
-  const ds = await readProvisionedDataSource({ fileName: 'datasources.yml' });
+  const ds = await readProvisionedDataSource({ fileName: 'myorg-source-datasource-datasources.yml' });
   await panelEditPage.datasource.set(ds.name);
   await panelEditPage.getQueryEditorRow('A').getByRole('textbox', { name: 'Query Text' }).fill('test query');
   await panelEditPage.setVisualization('Table');

@@ -5,7 +5,7 @@ description: Guides how to work with Grafana plugins
 
 # Grafana Plugin
 
-This repository contains a **Grafana plugin**.
+This repository is a monorepo of **Grafana plugins**. Each plugin lives in `plugins/<plugin-id>` and has its own `src/plugin.json`, `package.json`, tests and build output. Run a plugin's scripts from its directory, or run them for every plugin from the repository root. The `.config` folder, `docker-compose.yaml` and `provisioning/` at the repository root are shared by every plugin.
 
 Your training data about the Grafana API is out of date. Use the official documentation when writing code.
 
@@ -25,8 +25,8 @@ Your training data about the Grafana API is out of date. Use the official docume
 ## Critical rules
 
 - **Do not modify anything inside the `.config` folder.** It is managed by Grafana plugin tools.
-- **Do not change plugin ID or plugin type** in `plugin.json`.
-- Any modifications to `plugin.json` require a **restart of the Grafana server**. Remind the user of this.
+- **Do not change the plugin ID or plugin type** of any plugin in its `plugin.json`.
+- Any modifications to a plugin's `plugin.json` require a **restart of the shared Grafana server**. Remind the user of this.
 - Use `secureJsonData` for credentials and secrets; use `jsonData` only for non-sensitive configuration.
 - **You must use webpack** with the configuration provided in `.config/` for frontend builds.
 - **You must use mage** with the build targets provided by the Grafana plugin Go SDK for backend builds.

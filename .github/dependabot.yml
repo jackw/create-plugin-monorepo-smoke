@@ -10,21 +10,9 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+  # Each backend plugin has its own go.mod.
   - package-ecosystem: 'gomod'
-    # Each backend plugin has its own go.mod.
     directories:
       - '/plugins/*'
-    schedule:
-      interval: 'weekly'
-  - package-ecosystem: 'gomod'
-    # Test only: a glob that matches no directory, like the empty monorepo's missing plugins/ folder.
-    directories:
-      - '/does-not-exist/*'
-    schedule:
-      interval: 'weekly'
-  - package-ecosystem: 'gomod'
-    # Test only: matches the panel plugin, which has no go.mod (the panel-only monorepo case).
-    directories:
-      - '/plugins/*-panel'
     schedule:
       interval: 'weekly'
