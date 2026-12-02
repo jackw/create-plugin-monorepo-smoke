@@ -3,6 +3,7 @@ import { InlineField, Input, Stack } from '@grafana/ui';
 import { QueryEditorProps } from '@grafana/data';
 import { DataSource } from '../datasource';
 import { MyDataSourceOptions, MyQuery } from '../types';
+import { Badge, formatValue } from '@myorg/shared';
 
 type Props = QueryEditorProps<DataSource, MyQuery, MyDataSourceOptions>;
 
@@ -21,6 +22,7 @@ export function QueryEditor({ query, onChange, onRunQuery }: Props) {
 
   return (
     <Stack gap={0}>
+      <Badge text={formatValue(query.constant)} />
       <InlineField label="Constant">
         <Input
           id="query-editor-constant"

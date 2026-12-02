@@ -4,6 +4,7 @@ import { SimpleOptions } from 'types';
 import { css, cx } from '@emotion/css';
 import { useStyles2, useTheme2 } from '@grafana/ui';
 import { PanelDataErrorView } from '@grafana/runtime';
+import { Badge, formatValue } from '@myorg/shared';
 
 interface Props extends PanelProps<SimpleOptions> {}
 
@@ -45,6 +46,7 @@ export const SimplePanel: React.FC<Props> = ({ options, data, width, height, fie
         `
       )}
     >
+      <Badge text={formatValue(data.series.length)} />
       <svg
         className={styles.svg}
         width={width}
