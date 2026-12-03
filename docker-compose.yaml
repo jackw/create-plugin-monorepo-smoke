@@ -15,10 +15,12 @@ services:
     volumes:
       - ./plugins/myorg-charts-panel/dist:/var/lib/grafana/plugins/myorg-charts-panel
       - ./plugins/myorg-source-datasource/dist:/var/lib/grafana/plugins/myorg-source-datasource
+      - ./plugins/myorg-other-datasource/dist:/var/lib/grafana/plugins/myorg-other-datasource
       - ./provisioning:/etc/grafana/provisioning
     environment:
       NODE_ENV: development
-      GF_LOG_FILTERS: plugin.myorg-charts-panel:debug plugin.myorg-source-datasource:debug
+      GF_LOG_FILTERS: plugin.myorg-charts-panel:debug
+        plugin.myorg-source-datasource:debug plugin.myorg-other-datasource:debug
       GF_LOG_LEVEL: debug
       GF_DATAPROXY_LOGGING: 1
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: myorg-charts-panel,myorg-source-datasource
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: myorg-charts-panel,myorg-source-datasource,myorg-other-datasource
