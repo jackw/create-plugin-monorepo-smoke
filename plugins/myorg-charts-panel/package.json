@@ -1,0 +1,35 @@
+{
+  "name": "myorg-charts-panel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "webpack -c ./webpack.config.ts --env production",
+    "dev": "webpack -w -c ./webpack.config.ts --env development",
+    "test": "jest --watch --onlyChanged",
+    "test:ci": "jest --passWithNoTests --maxWorkers 4",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --cache .",
+    "lint:fix": "pnpm run lint --fix && prettier --write --list-different .",
+    "e2e": "playwright test",
+    "server": "docker compose -f ../../docker-compose.yaml up --build",
+    "sign": "sign-plugin"
+  },
+  "author": "Myorg",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24.5"
+  },
+  "dependencies": {
+    "@emotion/css": "11.10.6",
+    "@grafana/data": "13.2.4",
+    "@grafana/i18n": "13.2.4",
+    "@grafana/runtime": "13.2.4",
+    "@grafana/ui": "13.2.4",
+    "@grafana/schema": "13.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@grafana/create-plugin-configs": "workspace:*"
+  }
+}

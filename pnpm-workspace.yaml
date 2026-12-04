@@ -1,0 +1,9 @@
+packages:
+  - .config
+  - plugins/*
+  - packages/*
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+overrides:
+  "@tanstack/react-virtual": "3.14.31"

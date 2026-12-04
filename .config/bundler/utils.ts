@@ -1,0 +1,90 @@
+import fs from 'fs';
+import process from 'process';
+import os from 'os';
+import path from 'path';
+import { glob } from 'node:fs/promises';
+import { SOURCE_DIR } from './constants.ts';
+
+export function isWSL() {
+  if (process.platform !== 'linux') {
+    return false;
+  }
+
+  if (os.release().toLowerCase().includes('microsoft')) {
+    return true;
+  }
+
+  try {
+    return fs.readFileSync('/proc/version', 'utf8').toLowerCase().includes('microsoft');
+  } catch {
+    return false;
+  }
+}
+
+function loadJson(path: string) {
+  const rawJson = fs.readFileSync(path, 'utf8');
+  return JSON.parse(rawJson);
+}
+
+export function getPackageJson() {
+  return loadJson(path.resolve(process.cwd(), 'package.json'));
+}
+
+export function getPluginJson() {
+  return loadJson(path.resolve(process.cwd(), `${SOURCE_DIR}/plugin.json`));
+}
+
+// Plugin files resolve from process.cwd() (the plugin being built). The .config directory can live in the
+// plugin or above it (a monorepo root), so walk up to find it. Avoid __dirname and import.meta here: the
+// config loads as CommonJS through ts-node, or as an ES module through Node's type stripping.
+export function getConfigDir() {
+  const startDir = process.cwd();
+  let currentDir = startDir;
+
+  while (true) {
+    const configDir = path.join(currentDir, '.config');
+    if (fs.existsSync(path.join(configDir, '.cprc.json'))) {
+      return configDir;
+    }
+
+    const parentDir = path.dirname(currentDir);
+    if (parentDir === currentDir) {
+      return path.join(startDir, '.config');
+    }
+    currentDir = parentDir;
+  }
+}
+
+export function getCPConfigVersion() {
+  const cprcJson = path.join(getConfigDir(), '.cprc.json');
+  return fs.existsSync(cprcJson) ? loadJson(cprcJson).version : 'unknown';
+}
+
+export function hasReadme() {
+  return fs.existsSync(path.resolve(process.cwd(), SOURCE_DIR, 'README.md'));
+}
+
+// Support bundling nested plugins by finding all plugin.json files in src directory
+// then checking for a sibling module.[jt]sx? file.
+export async function getEntries() {
+  const plugins: string[][] = [];
+  for await (const pluginJson of glob('**/src/**/plugin.json')) {
+    const folder = path.dirname(pluginJson);
+    const modules: string[] = [];
+    for await (const module of glob(`${folder}/module.{ts,tsx,js,jsx}`)) {
+      modules.push(path.resolve(module));
+    }
+    plugins.push(modules);
+  }
+
+  return plugins.reduce<Record<string, string>>((result, modules) => {
+    return modules.reduce((innerResult, module) => {
+      const pluginPath = path.dirname(module);
+      const pluginName = path.relative(process.cwd(), pluginPath).replace(/src\/?/i, '');
+      const entryName = pluginName === '' ? 'module' : `${pluginName}/module`;
+
+      innerResult[entryName] = module;
+      return innerResult;
+    }, result);
+  }, {});
+}

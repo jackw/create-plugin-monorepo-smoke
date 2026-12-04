@@ -1,0 +1,7 @@
+apiVersion: 1
+
+providers:
+  - name: 'charts'
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards/myorg-charts-panel
